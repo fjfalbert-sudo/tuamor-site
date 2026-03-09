@@ -1,59 +1,257 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>TuAmor AI</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoveBot Cloud - SaaS 架构爱情机器人</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --card: #111936;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ec4899;
+      --accent-soft: rgba(236, 72, 153, 0.2);
+      --line: rgba(148, 163, 184, 0.25);
+    }
 
-<style>
-body{
-font-family: Arial;
-background:#0f172a;
-color:white;
-text-align:center;
-padding:100px 20px;
-}
+    * { box-sizing: border-box; }
 
-h1{
-font-size:48px;
-margin-bottom:20px;
-}
+    body {
+      margin: 0;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 10% 10%, #1f294f, var(--bg) 50%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 16px 64px;
+    }
 
-p{
-font-size:20px;
-color:#cbd5e1;
-}
+    .container {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
 
-button{
-margin-top:40px;
-padding:18px 40px;
-font-size:20px;
-border:none;
-border-radius:12px;
-background:#ec4899;
-color:white;
-cursor:pointer;
-}
+    .card {
+      background: linear-gradient(135deg, rgba(17, 25, 54, 0.95), rgba(17, 25, 54, 0.75));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(2px);
+    }
 
-button:hover{
-background:#db2777;
-}
-</style>
+    h1 { margin: 0; font-size: clamp(28px, 5vw, 42px); }
+    h2 { margin: 0 0 14px; font-size: 22px; }
+    p { margin: 8px 0; color: var(--muted); line-height: 1.7; }
+
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      color: #fbcfe8;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .architecture {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .node {
+      border: 1px dashed rgba(148, 163, 184, 0.4);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      color: #dbeafe;
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    ul { margin: 0; padding-left: 18px; color: #cbd5e1; }
+    li { margin: 8px 0; }
+
+    .chat-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(2, 6, 23, 0.65);
+      min-height: 220px;
+      max-height: 340px;
+      overflow-y: auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    .bubble {
+      padding: 10px 12px;
+      border-radius: 12px;
+      width: fit-content;
+      max-width: 90%;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .user { margin-left: auto; background: #1d4ed8; }
+    .bot { background: rgba(30, 41, 59, 0.95); border: 1px solid rgba(148, 163, 184, 0.35); }
+
+    .controls {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    input, button {
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 15px;
+      padding: 12px;
+      color: var(--text);
+    }
+
+    input {
+      background: rgba(15, 23, 42, 0.8);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    button {
+      background: var(--accent);
+      min-width: 100px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover { background: #db2777; }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  </style>
 </head>
-
 <body>
+  <main class="container">
+    <section class="card">
+      <span class="pill">SaaS + AI Agent</span>
+      <h1>LoveBot Cloud：一键生成“爱情机器人”平台</h1>
+      <p>这是一个可多租户部署的爱情咨询机器人 Demo，支持按租户配置人格、渠道接入、会话隔离和订阅计费，适合做成标准 SaaS 产品。</p>
+    </section>
 
-<h1>Descubre el destino de tu amor</h1>
+    <section class="grid-2">
+      <article class="card">
+        <h2>💘 核心 SaaS 架构</h2>
+        <div class="architecture">
+          <div class="node"><strong>接入层：</strong>Web / WhatsApp / 微信 / 小程序</div>
+          <div class="node"><strong>API 网关：</strong>鉴权、限流、租户路由</div>
+          <div class="node"><strong>Love Agent 服务：</strong>Prompt 编排、情绪识别、建议生成</div>
+          <div class="node"><strong>租户中心：</strong>Tenant 配置、品牌话术、套餐权限</div>
+          <div class="node"><strong>数据层：</strong>PostgreSQL（用户&订单）+ Redis（会话缓存）+ 向量库（记忆检索）</div>
+          <div class="node"><strong>运营层：</strong>计费、监控告警、A/B 实验、后台报表</div>
+        </div>
+      </article>
 
-<p>Pregúntale a TuAmor AI sobre tu relación.</p>
+      <article class="card">
+        <h2>🧩 产品能力</h2>
+        <ul>
+          <li>多租户隔离：每个品牌拥有独立风格和知识库。</li>
+          <li>情感建议引擎：结合语义 + 情绪标签输出建议。</li>
+          <li>订阅式商业化：按消息量 / 渠道数 / 高级模型计费。</li>
+          <li>玄学插件：支持塔罗测算、生肖配对、老黄历运势分析。</li>
+          <li>合规能力：敏感词过滤、审计日志、角色权限控制。</li>
+        </ul>
+      </article>
+    </section>
 
-<button onclick="openWhatsApp()">Hablar en WhatsApp</button>
 
-<script>
-function openWhatsApp(){
-window.location.href="https://wa.me/15551342884"
-}
-</script>
+    <section class="card">
+      <h2>🚀 发布状态</h2>
+      <p>已提供可发布最小能力：前端演示页、LoveBot API、健康检查接口 <code>/api/health</code>。</p>
+      <button id="publishCheckBtn" type="button">检查发布状态</button>
+      <p class="meta" id="publishStatus">状态：待检查</p>
+    </section>
 
+    <section class="card">
+      <h2>🤖 在线体验：你的 LoveBot</h2>
+      <div class="chat-box" id="chatBox">
+        <div class="bubble bot">你好，我是 LoveBot。你可以问我感情问题，也可以让我做塔罗测算、生肖配对和老黄历运势分析。</div>
+      </div>
+      <div class="controls">
+        <input id="messageInput" placeholder="例如：帮我做塔罗测算 / 生肖龙+猴配对 / 看看今日黄历运势" />
+        <button id="sendBtn">发送</button>
+      </div>
+      <p class="meta">当前演示租户：<code>demo-tenant</code>（可在 API 中扩展成真实 SaaS 多租户服务）</p>
+    </section>
+  </main>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+    const input = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    const publishCheckBtn = document.getElementById("publishCheckBtn");
+    const publishStatus = document.getElementById("publishStatus");
+
+    function appendBubble(text, role) {
+      const div = document.createElement("div");
+      div.className = `bubble ${role}`;
+      div.textContent = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+
+    async function checkPublishStatus() {
+      publishStatus.textContent = "状态：检查中...";
+      try {
+        const response = await fetch("/api/health");
+        const data = await response.json();
+        publishStatus.textContent = response.ok
+          ? `状态：可发布（${data.status}，${data.timestamp}）`
+          : "状态：健康检查未通过";
+      } catch (error) {
+        publishStatus.textContent = "状态：检查失败，请确认部署平台已配置 Serverless API";
+      }
+    }
+
+    async function sendMessage() {
+      const message = input.value.trim();
+      if (!message) return;
+
+      appendBubble(message, "user");
+      input.value = "";
+
+      try {
+        const response = await fetch("/api/lovebot", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tenantId: "demo-tenant",
+            userId: "web-user-001",
+            message
+          })
+        });
+
+        if (!response.ok) throw new Error("LoveBot 服务暂时不可用");
+        const data = await response.json();
+        appendBubble(data.reply, "bot");
+      } catch (error) {
+        appendBubble("抱歉，服务开小差了，请稍后再试。", "bot");
+      }
+    }
+
+    publishCheckBtn.addEventListener("click", checkPublishStatus);
+    sendBtn.addEventListener("click", sendMessage);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") sendMessage();
+    });
+  </script>
 </body>
 </html>
